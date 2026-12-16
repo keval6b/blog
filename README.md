@@ -40,5 +40,6 @@ Connect `keval6b/blog` to a Worker named `keval6b-blog` through [Cloudflare Work
 | Build command | `bun install --frozen-lockfile && bun run build` |
 | Deploy command | `bun run deploy` |
 | Build variable | `SKIP_DEPENDENCY_INSTALL=1` |
+| Enable Preview Builds | Off |
 
-Cloudflare reads the Bun version from `package.json` and serves `dist/` using the static asset settings in `wrangler.jsonc`. Test the first build on its `workers.dev` address, then attach `keval6b.com` as a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+Cloudflare reads the Bun version from `package.json` and serves `dist/` using the static asset settings in `wrangler.jsonc`. Attach `keval6b.com` as the Worker's [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/). Draft links use this domain.
