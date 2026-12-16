@@ -1,0 +1,31 @@
+---
+import { getDraftPreviewId } from "@/data/draft-preview";
+import PostLayout from "@/layouts/BlogPost.astro";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { getCollection, render } from "astro:content";
+
+export const getStaticPaths = (async () => {
+	const drafts = await getCollection("post", ({ data }) => data.draft);
+	const routes = new Set<string>();
+
+	return drafts.flatMap((entry) => {
+		const previewId = getDraftPreviewId(entry.id, entry.data.preview);
+		const previews = import.meta.env.DEV ? [entry.id] : [];
+		if (previewId && !previews.includes(previewId)) previews.push(previewId);
+
+		return previews.map((preview) => {
+			if (routes.has(preview)) throw new Error(`Duplicate draft preview route for ${entry.id}`);
+			routes.add(preview);
+			return { params: { preview }, props: { entry } };
+		});
+	});
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<PostLayout post={entry}>
+	<Content />
+</PostLayout>

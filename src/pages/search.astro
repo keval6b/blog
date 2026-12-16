@@ -1,0 +1,36 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+---
+
+<PageLayout meta={{ title: "Search", description: "Search published posts.", noindex: true }}>
+	<h1>Search</h1>
+	{import.meta.env.DEV ? (
+		<p>Search is available after a production build. Run <code>bun run preview</code> to try it locally.</p>
+	) : (
+		<>
+			<link rel="stylesheet" href="/pagefind/pagefind-ui.css" slot="head" />
+			<div id="search"></div>
+			<noscript>Enable JavaScript to search posts.</noscript>
+			<script is:inline src="/pagefind/pagefind-ui.js"></script>
+			<script is:inline>
+				new PagefindUI({ element: "#search", showImages: false, resetStyles: false });
+			</script>
+		</>
+	)}
+</PageLayout>
+
+<style>
+	h1 {
+		font-size: clamp(30px, 5vw, 44px);
+		line-height: 1.2;
+		margin-bottom: 1.5rem;
+	}
+	#search {
+		--pagefind-ui-text: hsl(var(--theme-text));
+		--pagefind-ui-primary: hsl(var(--theme-accent));
+		--pagefind-ui-background: hsl(var(--theme-bg));
+		--pagefind-ui-border: var(--hairline);
+		--pagefind-ui-tag: var(--accent-soft);
+		--pagefind-ui-font: var(--font-sans);
+	}
+</style>
